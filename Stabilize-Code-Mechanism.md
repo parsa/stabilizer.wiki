@@ -1,5 +1,3 @@
-[21 tools called]
-
 ## Stabilize-Code Flow
 
 - **Goal from the paper** – `stabilize-code` implements the code-layout part of STABILIZER’s strategy: repeatedly reshuffle functions so each run samples new layouts, yielding approximately Gaussian execution times and enabling sound statistics. The paper spells out the need to randomize “the placement of a program’s functions… and periodically re-randomize the placement of functions” so that runtime effects average out and follow the CLT-based normal distribution assumption.
