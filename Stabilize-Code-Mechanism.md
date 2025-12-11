@@ -184,5 +184,3 @@ static void sweep() { … if(l->_defunct && !l->_marked) { getRegistry().erase(i
 2. The `stabilize-code` pass rewrites each function to be fully relocatable, emits relocation metadata, and registers it with the runtime via a new constructor, while redirecting program entry through `stabilizer_main`.
 3. At runtime, every first call to a function hits the injected trap, causing the handler to copy the function into a randomly chosen executable chunk and replace the trap with a jump to that chunk. Every ~500 ms, the timer handler re-plants traps on the live set, forcing the next invocation to relocate again, while mark/sweep clears unused copies.
 4. Because relocations happen frequently and independently of source changes, observed execution times sample many different layouts, matching the paper’s guarantee that performance measurements become statistically sound.
-
-No tests were run (analysis only).
